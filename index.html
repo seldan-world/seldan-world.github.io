@@ -3,9 +3,205 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Seldan World</title>
+  <title>Seldan World — Danilo Selva | Data, Cloud &amp; Agentic AI</title>
+  <meta name="description" content="Interactive isometric portrait of Danilo Selva — Senior Manager, Head of Data & AI with 25+ years designing enterprise Data, Cloud, and Agentic AI platforms.">
+  <meta name="theme-color" content="#F6F4EF">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171614'/%3E%3Cpath d='M32 13L50 23.5L32 34L14 23.5Z' fill='%23D96B27'/%3E%3Cpath d='M14 27L32 37.5V52L14 41.5Z' fill='%232E66B8'/%3E%3Cpath d='M50 27L32 37.5V52L50 41.5Z' fill='%23F6F4EF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <p>coming soon...</p>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#top" aria-label="Seldan World home">
+        <span class="brand-mark" aria-hidden="true">SW</span>
+        <span class="brand-text">Seldan World</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#world" data-i18n="nav.world">Studio</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+          <a href="https://www.linkedin.com/in/danilo-selva-99195a" target="_blank" rel="noopener noreferrer" data-i18n="nav.linkedin">LinkedIn</a>
+          <a href="https://github.com/daniloselva" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="it" aria-pressed="false">IT</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="eyebrow" data-i18n="hero.eyebrow">Danilo Selva · Senior Manager | Head of Data &amp; AI · Milan</div>
+      <h1 data-i18n="hero.title">An interactive studio of 25+ years in Data, Cloud &amp; Agentic AI.</h1>
+      <p class="hero-lead" data-i18n="hero.lead">
+        Hover over any wing of the isometric studio — or select an area in the directory — to explore the architectures, leadership roles, engineering craft, and credentials behind my work.
+      </p>
+    </section>
+
+    <section class="world-section wrap" id="world" aria-label="Isometric Studio">
+      <div class="world-stage" id="world-stage">
+        <div class="world-frame" id="world-frame">
+          <div class="stage-top-bar">
+            <div class="live-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-i18n="stage.liveBadge">LIVE STUDIO · ISO 30°</span>
+            </div>
+            <button type="button" class="stage-toggle" id="stage-toggle" aria-pressed="false" aria-label="Expand studio to full width">
+              <svg class="icon-grow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+              </svg>
+              <svg class="icon-shrink" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"></path>
+              </svg>
+            </button>
+          </div>
+
+          <canvas id="iso-canvas" role="img" aria-label="Interactive isometric architectural studio illustrating 7 areas of Danilo Selva's professional background. Use the directory alongside to inspect any area."></canvas>
+
+          <div class="iso-tooltip" id="iso-tooltip" role="status" aria-hidden="true">
+            <div class="iso-tooltip-head">
+              <span class="iso-tooltip-num" id="tooltip-num">01</span>
+              <span class="iso-tooltip-status" id="tooltip-status"></span>
+            </div>
+            <h3 class="iso-tooltip-title" id="tooltip-title"></h3>
+            <p class="iso-tooltip-tagline" id="tooltip-tagline"></p>
+            <div class="iso-tooltip-cta" id="tooltip-cta" data-i18n="stage.tooltipAction">Open dossier →</div>
+          </div>
+
+          <div class="stage-hint">
+            <span class="hint-desktop" data-i18n="stage.hintDesktop">Hover to preview · Click any wing or directory row to open its dossier</span>
+            <span class="hint-mobile" data-i18n="stage.hintMobile">Tap any wing in the studio or list below to open its dossier</span>
+          </div>
+        </div>
+
+        <aside class="world-directory" aria-label="Studio Areas Directory">
+          <div class="directory-head">
+            <h2 data-i18n="stage.directoryTitle">Studio Wings</h2>
+            <span class="directory-sub" data-i18n="stage.directorySubtitle">07 Areas · Click to inspect</span>
+          </div>
+          <div class="directory-list" id="directory-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="contact-section wrap" id="contact">
+      <div class="contact-grid">
+        <div class="contact-intro">
+          <div class="eyebrow" data-i18n="contact.eyebrow">Contact</div>
+          <h2 data-i18n="contact.title">Let's build something measurable.</h2>
+          <p class="contact-lead" data-i18n="contact.lead">
+            Looking to shape an Agentic AI roadmap, modernize a Microsoft Fabric data platform, or discuss enterprise architecture? Leave your details below and I will get back to you.
+          </p>
+
+          <div class="session-note-box">
+            <strong data-i18n="contact.limitNoteTitle">One message per session</strong>
+            <p data-i18n="contact.limitNoteBody">
+              To keep communication focused and spam-free, this form allows one submission per browser session.
+            </p>
+          </div>
+
+          <span class="elsewhere-label" data-i18n="contact.linksTitle">Elsewhere</span>
+          <div class="social-pills">
+            <a class="social-pill" href="https://www.linkedin.com/in/danilo-selva-99195a" target="_blank" rel="noopener noreferrer">
+              <span>LinkedIn</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="social-pill" href="https://github.com/daniloselva" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <form id="contact-form" class="form-grid" novalidate>
+            <input type="checkbox" name="botcheck" id="botcheck" class="hp-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="form-row-two">
+              <div>
+                <label class="field-label" for="contact-name">
+                  <span data-i18n="contact.fields.nameLabel">Name</span> <em>*</em>
+                </label>
+                <input class="field-input" id="contact-name" name="name" type="text" autocomplete="name" required placeholder="Your full name">
+              </div>
+              <div>
+                <label class="field-label" for="contact-email">
+                  <span data-i18n="contact.fields.emailLabel">Work or personal email</span> <em>*</em>
+                </label>
+                <input class="field-input" id="contact-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="contact-org" data-i18n="contact.fields.orgLabel">Company &amp; role</label>
+              <input class="field-input" id="contact-org" name="organization" type="text" autocomplete="organization" placeholder="Organization / title (optional)">
+            </div>
+
+            <fieldset class="topics-fieldset">
+              <legend data-i18n="contact.fields.topicsLegend">Area of interest (optional)</legend>
+              <div class="topics-grid" id="topics-grid"></div>
+            </fieldset>
+
+            <div>
+              <label class="field-label" for="contact-message">
+                <span data-i18n="contact.fields.messageLabel">Message</span> <em>*</em>
+              </label>
+              <textarea class="field-textarea" id="contact-message" name="message" rows="4" required placeholder="Tell me briefly about your context, goals, or question..."></textarea>
+            </div>
+
+            <div id="contact-status" class="status-banner" role="status" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="contact-submit" data-i18n="contact.submitLabel">Send message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span data-i18n="footer.note">Danilo Selva · Seldan World · Milan, Italy</span>
+      <span data-i18n="footer.built">Isometric studio crafted in HTML5 Canvas &amp; vanilla JS</span>
+    </div>
+  </footer>
+
+  <!-- Slide-over Zone Dossier -->
+  <div class="dossier-backdrop" id="dossier-modal" aria-hidden="true">
+    <article class="dossier-drawer" role="dialog" aria-modal="true" aria-labelledby="dossier-title">
+      <div class="dossier-accent-bar"></div>
+      <header class="dossier-header">
+        <div>
+          <div class="dossier-meta">
+            <span class="dossier-num" id="dossier-num">01</span>
+            <span class="dossier-status" id="dossier-status"></span>
+          </div>
+          <h2 id="dossier-title"></h2>
+          <p class="dossier-tagline" id="dossier-tagline"></p>
+        </div>
+        <button type="button" class="dossier-close" id="dossier-close" aria-label="Close dossier">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </header>
+      <div class="dossier-body" id="dossier-body"></div>
+      <footer class="dossier-footer">
+        <div class="drawer-nav">
+          <button type="button" class="btn-ghost" id="dossier-prev">← <span data-i18n="dossier.prevLabel">Previous</span></button>
+          <button type="button" class="btn-ghost" id="dossier-next"><span data-i18n="dossier.nextLabel">Next</span> →</button>
+        </div>
+        <button type="button" class="btn-primary" id="dossier-contact-cta" data-i18n="dossier.contactCta">Start a conversation</button>
+      </footer>
+    </article>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
