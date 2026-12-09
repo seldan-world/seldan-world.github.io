@@ -10,18 +10,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261209d">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap nav-bar">
       <a class="brand" href="#top" aria-label="Seldan World home">
-        <span class="brand-mark" aria-hidden="true">SW</span>
-        <span class="brand-text">Seldan World</span>
+        <img
+          class="brand-logo"
+          src="assets/seldan-world-logo.png"
+          alt="Seldan World"
+          width="640"
+          height="169"
+          decoding="async"
+        >
       </a>
       <div class="nav-right">
         <nav class="nav-links" aria-label="Primary">
-          <a href="#world" data-i18n="nav.world">Studio</a>
           <a href="#contact" data-i18n="nav.contact">Contact</a>
           <a href="https://www.linkedin.com/in/danilo-selva-99195a" target="_blank" rel="noopener noreferrer" data-i18n="nav.linkedin">LinkedIn</a>
           <a href="https://github.com/daniloselva" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
@@ -39,19 +44,25 @@
       <div class="eyebrow" data-i18n="hero.eyebrow">Danilo Selva · Senior Manager | Head of Data &amp; AI · Milan</div>
       <h1 data-i18n="hero.title">An interactive studio of 25+ years in Data, Cloud &amp; Agentic AI.</h1>
       <p class="hero-lead" data-i18n="hero.lead">
-        Hover over any wing of the isometric studio — or select an area in the directory — to explore the architectures, leadership roles, engineering craft, and credentials behind my work.
+        Hover over any wing of the isometric studio to preview it, or click a zone to guide my avatar there and open its full dossier.
       </p>
     </section>
 
     <section class="world-section wrap" id="world" aria-label="Isometric Studio">
-      <div class="world-stage" id="world-stage">
+      <div class="world-stage is-expanded" id="world-stage">
         <div class="world-frame" id="world-frame">
           <div class="stage-top-bar">
-            <div class="live-pill">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span data-i18n="stage.liveBadge">LIVE STUDIO · ISO 30°</span>
+            <div class="stage-top-left">
+              <div class="live-pill">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span data-i18n="stage.liveBadge">Live Studio</span>
+              </div>
+              <div class="avatar-status-pill" id="avatar-status-pill" aria-live="polite" hidden>
+                <span class="avatar-status-dot" id="avatar-status-dot" aria-hidden="true"></span>
+                <span class="avatar-status-text" id="avatar-status-text"></span>
+              </div>
             </div>
-            <button type="button" class="stage-toggle" id="stage-toggle" aria-pressed="false" aria-label="Expand studio to full width">
+            <button type="button" class="stage-toggle" id="stage-toggle" aria-pressed="true" aria-label="Show Studio Wings directory" title="Show Studio Wings directory">
               <svg class="icon-grow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
               </svg>
@@ -71,11 +82,6 @@
             <h3 class="iso-tooltip-title" id="tooltip-title"></h3>
             <p class="iso-tooltip-tagline" id="tooltip-tagline"></p>
             <div class="iso-tooltip-cta" id="tooltip-cta" data-i18n="stage.tooltipAction">Open dossier →</div>
-          </div>
-
-          <div class="stage-hint">
-            <span class="hint-desktop" data-i18n="stage.hintDesktop">Hover to preview · Click any wing or directory row to open its dossier</span>
-            <span class="hint-mobile" data-i18n="stage.hintMobile">Tap any wing in the studio or list below to open its dossier</span>
           </div>
         </div>
 
@@ -202,6 +208,6 @@
     </article>
   </div>
 
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js?v=20261209d"></script>
 </body>
 </html>

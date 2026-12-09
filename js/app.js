@@ -1,6 +1,6 @@
-import { CONTACT_CONFIG } from "./config.js";
-import { UI_COPY, ZONES } from "./data.js";
-import { IsometricWorld } from "./iso-scene.js";
+import { CONTACT_CONFIG } from "./config.js?v=20261209d";
+import { UI_COPY, ZONES } from "./data.js?v=20261209d";
+import { IsometricWorld } from "./iso-scene.js?v=20261209d";
 
 const LANG_STORAGE_KEY = "seldan_world_lang";
 
@@ -8,6 +8,8 @@ const state = {
   lang: localStorage.getItem(LANG_STORAGE_KEY) === "it" ? "it" : "en",
   openZoneId: null,
   hoveredZoneId: null,
+  navigatingZoneId: null,
+  navigationToken: 0,
   lastFocusedEl: null,
   isSubmitting: false
 };
@@ -17,6 +19,9 @@ const els = {
   frame: document.getElementById("world-frame"),
   canvas: document.getElementById("iso-canvas"),
   toggleBtn: document.getElementById("stage-toggle"),
+  avatarStatusPill: document.getElementById("avatar-status-pill"),
+  avatarStatusDot: document.getElementById("avatar-status-dot"),
+  avatarStatusText: document.getElementById("avatar-status-text"),
   directoryList: document.getElementById("directory-list"),
   tooltip: document.getElementById("iso-tooltip"),
   tooltipNum: document.getElementById("tooltip-num"),
@@ -181,7 +186,7 @@ function renderDirectory() {
       syncDirectoryStates();
     });
     btn.addEventListener("click", () => {
-      openDossier(zone.id);
+      visitZoneAndOpen(zone.id);
     });
 
     els.directoryList.appendChild(btn);
@@ -193,7 +198,51 @@ function syncDirectoryStates() {
   rows.forEach((row) => {
     const id = row.dataset.zoneId;
     row.classList.toggle("is-hovered", id === state.hoveredZoneId);
-    row.classList.toggle("is-selected", id === state.openZoneId);
+    row.classList.toggle("is-selected", id === state.openZoneId || id === state.navigatingZoneId);
+  });
+}
+
+function updateAvatarStatusPill(zoneId) {
+  if (!zoneId) {
+    els.avatarStatusPill.hidden = true;
+    return;
+  }
+  const zone = getZoneById(zoneId);
+  if (!zone) {
+    els.avatarStatusPill.hidden = true;
+    return;
+  }
+  const copy = UI_COPY[state.lang].stage;
+  const label = zone[state.lang]?.shortTitle || zone.en.shortTitle;
+  els.avatarStatusDot.style.background = zone.accent;
+  els.avatarStatusText.textContent = copy.walkingTo.replace("{zone}", label);
+  els.avatarStatusPill.hidden = false;
+}
+
+function syncToggleButton() {
+  const copy = UI_COPY[state.lang].stage;
+  const isExpanded = els.stage.classList.contains("is-expanded");
+  const label = isExpanded ? copy.collapseLabel : copy.expandLabel;
+  els.toggleBtn.setAttribute("aria-pressed", String(isExpanded));
+  els.toggleBtn.setAttribute("aria-label", label);
+  els.toggleBtn.setAttribute("title", label);
+}
+
+function visitZoneAndOpen(zoneId) {
+  const zone = getZoneById(zoneId);
+  if (!zone) return;
+
+  state.navigationToken += 1;
+  const token = state.navigationToken;
+  state.navigatingZoneId = zone.id;
+  updateTooltip(null, null);
+  syncDirectoryStates();
+
+  scene.navigateToZone(zone.id, (arrivedId) => {
+    if (token !== state.navigationToken) return;
+    state.navigatingZoneId = null;
+    updateAvatarStatusPill(null);
+    openDossier(arrivedId);
   });
 }
 
@@ -366,7 +415,9 @@ function stepDossier(delta) {
   const idx = ZONES.findIndex((z) => z.id === state.openZoneId);
   if (idx === -1) return;
   const nextIdx = (idx + delta + ZONES.length) % ZONES.length;
-  openDossier(ZONES[nextIdx].id);
+  const nextZone = ZONES[nextIdx];
+  openDossier(nextZone.id);
+  scene.navigateToZone(nextZone.id);
 }
 
 function applyLanguage(lang) {
@@ -392,11 +443,10 @@ function applyLanguage(lang) {
   els.messageInput.placeholder = copy.contact.fields.messagePlaceholder;
   els.dossierClose.setAttribute("aria-label", copy.dossier.closeLabel);
 
-  const isExpanded = els.stage.classList.contains("is-expanded");
-  els.toggleBtn.setAttribute(
-    "aria-label",
-    isExpanded ? copy.stage.collapseLabel : copy.stage.expandLabel
-  );
+  syncToggleButton();
+  if (state.navigatingZoneId) {
+    updateAvatarStatusPill(state.navigatingZoneId);
+  }
 
   els.langButtons.forEach((btn) => {
     const active = btn.dataset.lang === state.lang;
@@ -428,16 +478,22 @@ const scene = new IsometricWorld(els.canvas, {
     updateTooltip(zoneId, anchorCss);
   },
   onSelect: (zoneId) => {
-    openDossier(zoneId);
+    visitZoneAndOpen(zoneId);
+  },
+  onWalkStart: (zoneId) => {
+    if (!state.openZoneId) {
+      updateAvatarStatusPill(zoneId);
+    }
+  },
+  onWalkComplete: () => {
+    updateAvatarStatusPill(null);
   }
 });
 
 // Expand / Collapse Studio View
 els.toggleBtn.addEventListener("click", () => {
-  const expanded = els.stage.classList.toggle("is-expanded");
-  els.toggleBtn.setAttribute("aria-pressed", String(expanded));
-  const copy = UI_COPY[state.lang].stage;
-  els.toggleBtn.setAttribute("aria-label", expanded ? copy.collapseLabel : copy.expandLabel);
+  els.stage.classList.toggle("is-expanded");
+  syncToggleButton();
   updateTooltip(null, null);
   requestAnimationFrame(() => scene.resize());
 });
@@ -578,6 +634,7 @@ applyLanguage(state.lang);
 if (window.location.hash.startsWith("#zone=")) {
   const initialZone = window.location.hash.replace("#zone=", "");
   if (getZoneById(initialZone)) {
+    scene.teleportAvatarToZone(initialZone);
     openDossier(initialZone);
   }
 }
