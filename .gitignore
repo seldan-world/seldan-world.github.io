@@ -5,3 +5,9 @@
 .DS_Store
 Thumbs.db
 Desktop.ini
+# GSD: skill copies synced into harness folders (generated)
+.gsd/
+.agents/
+.claude/
+.commandcode/
+.github/
